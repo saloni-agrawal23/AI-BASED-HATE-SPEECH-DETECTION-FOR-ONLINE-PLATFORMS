@@ -1,0 +1,9 @@
+flask
+scikit-learn
+pandas
+numpy
+nltk
+joblib
+matplotlib
+seaborn
+wordcloud
