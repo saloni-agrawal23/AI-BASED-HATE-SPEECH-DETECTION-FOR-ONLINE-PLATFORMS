@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Media Comment Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue-deep:  #1a3365;
+            --blue-mid:   #2554a0;
+            --blue-light: #dce8f7;
+            --bg:         #f5f8fe;
+            --card:       #ffffff;
+            --text:       #111827;
+            --text-2:     #374151;
+            --muted:      #6b7280;
+            --border:     #e1e8f4;
+            --green:      #166534;
+            --green-bg:   #f0fdf4;
+            --green-bd:   #bbf7d0;
+            --red:        #991b1b;
+            --red-bg:     #fff1f2;
+            --red-bd:     #fecdd3;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            font-weight: 300;
+            font-size: 21px;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: var(--blue-deep);
+            padding: 18px 32px;
+            text-align: center;
+            border-bottom: 3px solid var(--blue-mid);
+        }
+
+        .navbar-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            color: #fff;
+            letter-spacing: 0.01em;
+        }
+
+        /* ── LAYOUT ── */
+        .wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 24px 24px 80px;
+        }
+
+        /* ── PAGE HEADER ── */
+        .page-header {
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            font-size: 17px;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 36px;
+        }
+
+        .card-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue-mid);
+            margin-bottom: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            resize: none;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            padding: 14px;
+            outline: none;
+            color: var(--text);
+            line-height: 1.7;
+            transition: border-color 0.2s;
+        }
+
+        textarea::placeholder { color: var(--muted); opacity: 0.6; }
+        textarea:focus { border-color: var(--blue-mid); }
+
+        .btn {
+            width: 100%;
+            margin-top: 14px;
+            padding: 13px;
+            background: var(--blue-deep);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: var(--blue-mid); }
+
+        /* ── RESULT ── */
+        .result {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .result.safe   { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+        .result.danger { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-bd); }
+
+        /* ── FEED ── */
+        .feed-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .feed-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue-mid);
+        }
+
+        .feed-count {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ── POST ── */
+        .post {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 10px;
+            transition: border-color 0.2s;
+        }
+
+        .post:hover { border-color: #b6c8e8; }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .post-user { display: flex; align-items: center; gap: 10px; }
+
+        .avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--blue-light);
+            color: var(--blue-mid);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .username {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-2);
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 400;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+
+        .badge.approved { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+        .badge.flagged  { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-bd); }
+
+        .post-body {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.02em;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <span class="navbar-brand">Social Media Comment Platform</span>
+</nav>
+
+<div class="wrap">
+
+    <div class="page-header">
+        <h1>Community Comments</h1>
+        <p>Your comment is reviewed by AI before appearing in the feed.</p>
+    </div>
+
+    <div class="card">
+    <div class="card-label">Type your comment here</div>
+    <form method="POST" action="/predict">
+        <textarea name="comment" rows="4" placeholder="Share your thoughts..."></textarea>
+        <button type="submit" class="btn">Submit Comment</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if 'Safe' in prediction %}safe{% else %}danger{% endif %}">
+            {{ prediction }}
+        </div>
+    {% endif %}
+</div>
+
+    <div class="feed-header">
+        <span class="feed-label">Recent Comments</span>
+        {% if comments %}<span class="feed-count">{{ comments|length }} posts</span>{% endif %}
+    </div>
+
+    {% if comments %}
+        {% for user, comment, flagged in comments %}
+            <div class="post">
+                <div class="post-meta">
+                    <div class="post-user">
+                        <div class="avatar">{{ user[0]|upper }}</div>
+                        <span class="username">@{{ user }}</span>
+                    </div>
+                    {% if flagged %}
+                        <span class="badge flagged">⚠ Flagged</span>
+                    {% else %}
+                        <span class="badge approved">Approved</span>
+                    {% endif %}
+                </div>
+                <p class="post-body">{{ comment }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; color:#9ca3af; font-size:13px; padding:40px 0; font-weight:300;">No approved comments yet. Be the first!</p>
+    {% endif %}
+
+    <div class="footer">AI-powered content moderation system</div>
+
+</div>
+</body>
+</html>
